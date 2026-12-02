@@ -2,7 +2,7 @@ const mongoose=require('mongoose');
 
 const Schema=mongoose.Schema;
 const Review = require("./reviews.js");
-
+const User=require("./user.js");
 const listingSchema= new Schema({
     title:{
         type : String,
@@ -16,7 +16,7 @@ const listingSchema= new Schema({
         },
         url: {
             type: String,
-            set : (v)=> v===""?"https://www.google.com/search?sca_esv=624f9524bf7eea25&sxsrf=APpeQnvvE-zYBszkvjtpZ4kaDAzvnku3zw:1789289970859&udm=2&fbs=ABfTbFVyMZGZf1hfvX9uKjN_-G8c4u0nXx4bEIpwm1lnNH832VTJOOCxW_fyN-Q_ezyf8gKCPb62Sv4Y60wQDsMxJw_GPIZkctzkqISrBUBua3GiJIjh8IRroSNezMMF2EeDIrdeqPxJKLE5gAlWntdKcZzFinimQ1kkNZhii17g_OZFL_vt7PH0IfcwzGQgTGti-dS26JuZtgycb8sFozIpt6dNXhSeXg&q=copyright+free+images&sa=X&sqi=2&ved=2ahUKEwizx_PImOuWAxXHWHADHWqAKRIQtKgLegQIGBAB&biw=767&bih=826&dpr=1.25#sv=CAMSURoyKhBlLTRaNFM4SFlhUDlLN3BNMg40WjRTOEhZYVA5SzdwTToOaXoxaXV3aERScmVtY00gBCoXCgFzEhBlLTRaNFM4SFlhUDlLN3BNGAEwARgHIIG5k5sKSggQARgBIAEoAQ":v
+            set : (v)=> v===""?"https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHRyYXZlbHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60":v
         },
        
     },
@@ -29,6 +29,21 @@ const listingSchema= new Schema({
             ref:"Review"
         }
     ],
+    owner:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref: "User",
+    },
+    geometry : {
+    type: {
+        type: String,
+        enum: ["Point"],
+        required: true
+    },
+    coordinates: {
+        type: [Number],
+        required: true
+    }
+}
 });
 listingSchema.post("findOneAndDelete",async(listing)=>{
     if(listing){
