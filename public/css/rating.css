@@ -155,6 +155,21 @@
   width: 0px;
   left: 0px;
 }
+.btns {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btns form {
+    margin: 0;
+}
+
+.review-card form {
+    display: flex;
+    justify-content: flex-start;
+}
 
 @media screen and (-webkit-min-device-pixel-ratio: 2), screen and (min-resolution: 192dpi) {
   .starability-slot > label {

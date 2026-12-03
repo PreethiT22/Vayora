@@ -88,3 +88,18 @@ module.exports.destroyListing=async (req,res) => {
     req.flash("success","listing deleted");
     res.redirect("/listings");
 };
+
+module.exports.searchListing = async (req, res) => {
+    let { q } = req.query;
+
+    let listing = await Listing.findOne({
+        title: { $regex: q, $options: "i" }
+    });
+
+    if (!listing) {
+        req.flash("error", "Listing not found!");
+        return res.redirect("/listings");
+    }
+
+    res.redirect(`/listings/${listing._id}`);
+};
